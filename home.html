@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Royalstart Academy Roll Call</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #333;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #1e88e5;
+            color: white;
+        }
+
+        .row-title {
+            background: #e3e3e3;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2 id="classTitle"></h2>
+
+<table id="rollTable">
+    <tr>
+        <th>Category</th>
+        <th>Playgroup</th>
+        <th>PP1</th>
+        <th>PP2</th>
+        <th>Grade 1</th>
+        <th>Grade 2</th>
+        <th>Grade 3</th>
+        <th>Grade 4</th>
+        <th>Grade 5</th>
+        <th>Grade 6</th>
+        <th>Grade 7</th>
+        <th>Grade 8</th>
+        <th>Grade 9</th>
+    </tr>
+
+    <tr>
+        <td class="row-title">Boys</td>
+        <td></td><td></td><td></td><td></td><td></td><td></td>
+        <td></td><td></td><td></td><td></td><td></td><td></td>
+    </tr>
+
+    <tr>
+        <td class="row-title">Girls</td>
+        <td></td><td></td><td></td><td></td><td></td><td></td>
+        <td></td><td></td><td></td><td></td><td></td><td></td>
+    </tr>
+
+    <tr>
+        <td class="row-title">Total</td>
+        <td></td><td></td><td></td><td></td><td></td><td></td>
+        <td></td><td></td><td></td><td></td><td></td><td></td>
+    </tr>
+</table>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const teacherClass = params.get("class");
+
+document.getElementById("classTitle").innerText =
+    "Roll Call – " + teacherClass;
+
+const table = document.getElementById("rollTable");
+const headers = table.rows[0].cells;
+
+let classIndex = -1;
+
+// Find selected class column
+for (let i = 0; i < headers.length; i++) {
+    if (headers[i].innerText === teacherClass) {
+        classIndex = i;
+    }
+}
+
+// Hide all other columns
+for (let r = 0; r < table.rows.length; r++) {
+    for (let c = 1; c < table.rows[r].cells.length; c++) {
+        if (c !== classIndex) {
+            table.rows[r].cells[c].style.display = "none";
+        }
+    }
+}
+</script>
+
+</body>
+</html>

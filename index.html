@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Royalstart Academy | Roll Call</title>
+
+<style>
+:root {
+    --maroon: #7a1f2b;
+    --maroon-dark: #5a1520;
+    --light-bg: #f6f2f3;
+    --card-bg: #ffffff;
+    --border: #e0d6d8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #f6f2f3, #efe6e8);
+    padding: 30px;
+    color: #333;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: var(--maroon);
+    margin-bottom: 5px;
+}
+
+.header p {
+    color: #666;
+}
+
+/* Card */
+.card {
+    background: var(--card-bg);
+    max-width: 450px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+}
+
+/* Inputs */
+select, input, button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 15px;
+}
+
+select:focus, input:focus {
+    outline: none;
+    border-color: var(--maroon);
+}
+
+button {
+    background: var(--maroon);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: var(--maroon-dark);
+}
+
+/* Table */
+.table-wrap {
+    margin-top: 40px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    display: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+}
+
+th {
+    background: var(--maroon);
+    color: white;
+    padding: 12px;
+    font-weight: 600;
+}
+
+td {
+    border: 1px solid var(--border);
+    padding: 10px;
+    text-align: center;
+}
+
+.row-title {
+    background: #f4e9eb;
+    font-weight: 600;
+}
+
+input[type="number"] {
+    width: 80px;
+    text-align: center;
+}
+
+/* Submit */
+.submit-btn {
+    max-width: 260px;
+    margin: 25px auto 0;
+    display: block;
+}
+
+#successMsg {
+    display: none;
+    text-align: center;
+    color: var(--maroon);
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    input[type="number"] { width: 60px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Royalstart Academy</h1>
+    <p>Daily Roll Call Register</p>
+</div>
+
+<!-- Class selection -->
+<div class="card">
+    <h3>Select Your Class</h3>
+
+    <select id="classSelect">
+        <option value="">-- Select Class --</option>
+        <option>Playgroup</option>
+        <option>PP1</option>
+        <option>PP2</option>
+        <option>Grade 1</option>
+        <option>Grade 2</option>
+        <option>Grade 3</option>
+        <option>Grade 4</option>
+        <option>Grade 5</option>
+        <option>Grade 6</option>
+        <option>Grade 7</option>
+        <option>Grade 8</option>
+        <option>Grade 9</option>
+    </select>
+
+    <button type="button" onclick="loadClass()">Continue</button>
+</div>
+
+<!-- FORM -->
+<form id="rollForm">
+
+<input type="hidden" name="school" value="Royalstart Academy">
+<input type="hidden" name="class" id="classField">
+
+<div class="table-wrap">
+    <h2 id="classTitle" style="text-align:center;color:#7a1f2b;"></h2>
+
+    <table id="rollTable">
+        <tr>
+            <th>Category</th>
+            <th>Playgroup</th>
+            <th>PP1</th>
+            <th>PP2</th>
+            <th>Grade 1</th>
+            <th>Grade 2</th>
+            <th>Grade 3</th>
+            <th>Grade 4</th>
+            <th>Grade 5</th>
+            <th>Grade 6</th>
+            <th>Grade 7</th>
+            <th>Grade 8</th>
+            <th>Grade 9</th>
+        </tr>
+
+        <tr>
+            <td class="row-title">Boys</td>
+            <td><input name="boys_pg" type="number" min="0" oninput="calc()"></td>
+            <td><input name="boys_pp1" type="number" min="0" oninput="calc()"></td>
+            <td><input name="boys_pp2" type="number" min="0" oninput="calc()"></td>
+            <td><input name="boys_g1" type="number" min="0" oninput="calc()"></td>
+            <td><input name="boys_g2" type="number" min="0" oninput="calc()"></td>
+            <td><input name="boys_g3" type="number" min="0" oninput="calc()"></td>
+            <td><input name="boys_g4" type="number" min="0" oninput="calc()"></td>
+            <td><input name="boys_g5" type="number" min="0" oninput="calc()"></td>
+            <td><input name="boys_g6" type="number" min="0" oninput="calc()"></td>
+            <td><input name="boys_g7" type="number" min="0" oninput="calc()"></td>
+            <td><input name="boys_g8" type="number" min="0" oninput="calc()"></td>
+            <td><input name="boys_g9" type="number" min="0" oninput="calc()"></td>
+        </tr>
+
+        <tr>
+            <td class="row-title">Girls</td>
+            <td><input name="girls_pg" type="number" min="0" oninput="calc()"></td>
+            <td><input name="girls_pp1" type="number" min="0" oninput="calc()"></td>
+            <td><input name="girls_pp2" type="number" min="0" oninput="calc()"></td>
+            <td><input name="girls_g1" type="number" min="0" oninput="calc()"></td>
+            <td><input name="girls_g2" type="number" min="0" oninput="calc()"></td>
+            <td><input name="girls_g3" type="number" min="0" oninput="calc()"></td>
+            <td><input name="girls_g4" type="number" min="0" oninput="calc()"></td>
+            <td><input name="girls_g5" type="number" min="0" oninput="calc()"></td>
+            <td><input name="girls_g6" type="number" min="0" oninput="calc()"></td>
+            <td><input name="girls_g7" type="number" min="0" oninput="calc()"></td>
+            <td><input name="girls_g8" type="number" min="0" oninput="calc()"></td>
+            <td><input name="girls_g9" type="number" min="0" oninput="calc()"></td>
+        </tr>
+
+        <tr>
+            <td class="row-title">Total</td>
+            <td><input readonly></td>
+            <td><input readonly></td>
+            <td><input readonly></td>
+            <td><input readonly></td>
+            <td><input readonly></td>
+            <td><input readonly></td>
+            <td><input readonly></td>
+            <td><input readonly></td>
+            <td><input readonly></td>
+            <td><input readonly></td>
+            <td><input readonly></td>
+            <td><input readonly></td>
+        </tr>
+    </table>
+
+    <button class="submit-btn" type="submit">Submit Roll Call</button>
+    <p id="successMsg">✅ Statistics successfully submitted</p>
+</div>
+
+</form>
+
+<script>
+function loadClass() {
+    const cls = classSelect.value;
+    if (!cls) return alert("Please select your class");
+
+    classField.value = cls;
+    classTitle.innerText = cls + " Roll Call";
+    rollTable.style.display = "table";
+
+    const headers = rollTable.rows[0].cells;
+    let index = -1;
+
+    for (let i = 0; i < headers.length; i++) {
+        if (headers[i].innerText === cls) index = i;
+    }
+
+    for (let r = 0; r < rollTable.rows.length; r++) {
+        for (let c = 1; c < rollTable.rows[r].cells.length; c++) {
+            const cell = rollTable.rows[r].cells[c];
+            const input = cell.querySelector("input");
+            if (c !== index) {
+                cell.style.display = "none";
+                if (input) input.disabled = true;
+            }
+        }
+    }
+}
+
+function calc() {
+    for (let i = 1; i < rollTable.rows[1].cells.length; i++) {
+        const b = rollTable.rows[1].cells[i].querySelector("input")?.value || 0;
+        const g = rollTable.rows[2].cells[i].querySelector("input")?.value || 0;
+        rollTable.rows[3].cells[i].querySelector("input").value = +b + +g;
+    }
+}
+
+document.getElementById("rollForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(this);
+
+    try {
+        const res = await fetch("https://formspree.io/f/mpqqlnwv", {
+            method: "POST",
+            body: formData,
+            headers: { "Accept": "application/json" }
+        });
+
+        if (res.ok) {
+            successMsg.style.display = "block";
+            this.reset();
+            rollTable.style.display = "none";
+            classTitle.innerText = "";
+        } else {
+            alert("Submission failed. Please try again.");
+        }
+    } catch {
+        alert("Network error. Check your internet connection.");
+    }
+});
+</script>
+
+</body>
+</html>
